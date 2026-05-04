@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-neon-cyan: #00f3ff;
+  --color-neon-magenta: #ff00ff;
+  --color-neon-yellow: #f3ff00;
+  --color-dark-surface: #0a0a0f;
+  --color-dark-card: #15151e;
+}
+
+@layer base {
+  body {
+    @apply bg-dark-surface text-gray-100 font-sans antialiased selection:bg-neon-cyan selection:text-black;
+  }
+}
+
+@layer utilities {
+  .scanlines {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scanlines::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(
+      rgba(18, 16, 16, 0) 50%,
+      rgba(0, 0, 0, 0.25) 50%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.06),
+      rgba(0, 255, 0, 0.02),
+      rgba(0, 0, 255, 0.06)
+    );
+    z-index: 2;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+  }
+
+  .flicker {
+    animation: flicker 0.15s infinite;
+  }
+
+  @keyframes flicker {
+    0% { opacity: 0.97; }
+    5% { opacity: 0.95; }
+    10% { opacity: 0.9; }
+    15% { opacity: 0.93; }
+    20% { opacity: 0.98; }
+    25% { opacity: 0.95; }
+    30% { opacity: 0.9; }
+    35% { opacity: 0.93; }
+    40% { opacity: 0.98; }
+    45% { opacity: 0.95; }
+    50% { opacity: 0.9; }
+    55% { opacity: 0.93; }
+    60% { opacity: 0.98; }
+    65% { opacity: 1; }
+    70% { opacity: 0.95; }
+    75% { opacity: 0.9; }
+    80% { opacity: 0.93; }
+    85% { opacity: 0.98; }
+    90% { opacity: 0.95; }
+    95% { opacity: 0.9; }
+    100% { opacity: 0.93; }
+  }
+
+  .neon-border {
+    @apply border border-neon-cyan shadow-[0_0_10px_rgba(0,243,255,0.3)];
+  }
+
+  .neon-border-magenta {
+    @apply border border-neon-magenta shadow-[0_0_10px_rgba(255,0,255,0.3)];
+  }
+
+  .glow-text {
+    @apply [text-shadow:0_0_8px_currentColor];
+  }
+}
+
