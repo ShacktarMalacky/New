@@ -2,5 +2,5 @@
   "name": "Neon Syndicate: RPG Online",
   "description": "A gritty Cyberpunk role-playing game with real-time hacking, character customization, and neon-drenched missions.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
